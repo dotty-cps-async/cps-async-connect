@@ -231,8 +231,16 @@ Generator syntax for fs2
 
 ## pekko-streams
 
+for 1.x:
+
 ```
   libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-pekko-stream" % version  
+```
+
+for 2.x:
+
+```
+  libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-pekko2-stream" % version
 ```
 
 Generator syntax for pekko source.
