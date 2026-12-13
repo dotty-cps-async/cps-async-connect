@@ -3,12 +3,15 @@ import sbt.Keys.autoCompilerPlugins
 
 //val dottyVersion = "3.4.0-RC1-bin-SNAPSHOT"
 val dottyVersion = "3.9.0"
-val dottyCpsAsyncVersion = "1.4.0"
+val dottyCpsAsyncVersion = "1.4.2"
 
 ThisBuild/version := "1.4.0"
 ThisBuild/versionScheme := Some("semver-spec")
 ThisBuild/organization := "io.github.dotty-cps-async"
 ThisBuild/resolvers += Resolver.mavenLocal
+// dotty-cps-async 1.4.2 is published first to a Maven repository on GitHub Pages, and to Maven Central later
+// (monthly publishing limit of Maven Central): remove when 1.4.2 is on Maven Central.
+ThisBuild/resolvers += "dotty-cps-async" at "https://dotty-cps-async.github.io/maven-repo/"
 ThisBuild/publishTo := localStaging.value
 
 Global / concurrentRestrictions += Tags.limit(ScalaJSTags.Link, 1)
