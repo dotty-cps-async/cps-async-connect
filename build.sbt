@@ -67,8 +67,8 @@ lazy val catsEffectLoom = project.in(file("cats-effect-loom"))
                                      libraryDependencies ++= Seq(
                                        "io.github.dotty-cps-async" %% "dotty-cps-async-loom" % dottyCpsAsyncVersion,
                                        "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test,
-                                       "co.fs2" %% "fs2-core" % "3.13.0" % Test,
-                                       "co.fs2" %% "fs2-io" % "3.13.0" % Test
+                                       "co.fs2" %% "fs2-core" % "3.16.0" % Test,
+                                       "co.fs2" %% "fs2-io" % "3.16.0" % Test
                                      ),
                                      scalacOptions += "-Xtarget:21"
                                  )
@@ -149,7 +149,7 @@ lazy val streamFs2 = crossProject(JSPlatform, JVMPlatform, NativePlatform)
                          commonSettings,
                          name := "cps-async-connect-fs2",
                          libraryDependencies ++= Seq(
-                             "co.fs2" %%% "fs2-core" % "3.13.0",
+                             "co.fs2" %%% "fs2-core" % "3.16.0",
                              "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test
                          )
                       )
