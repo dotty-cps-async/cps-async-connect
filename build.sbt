@@ -177,8 +177,39 @@ lazy val probabilityMonad = (project in file("probability-monad")).
 
 
 lazy val cpsAsyncConnect = (project in file("."))
+                .enablePlugins(GhpagesPlugin)
                 .settings(
-                   scalaVersion := dottyVersion
+                   scalaVersion := dottyVersion,
+                   // The API docs are published on GitHub Pages (`sbt makeSite`, `sbt ghpagesPushSite`), since the javadoc jars
+                   // on Maven Central are stubs. One scaladoc per module: the modules can't share a classpath (zio and zio2 define
+                   // the same classes, monix brings cats-effect 2). All sources are shared, so the JVM modules cover the API.
+                   makeSite / mappings ++= {
+                      val modules = Seq(
+                        "cats-effect" -> (catsEffect.jvm / Compile / doc).value,
+                        "cats-effect-loom" -> (catsEffectLoom / Compile / doc).value,
+                        "fs2" -> (streamFs2.jvm / Compile / doc).value,
+                        "monix" -> (monix.jvm / Compile / doc).value,
+                        "pekko-stream" -> (streamPekko / Compile / doc).value,
+                        "probability-monad" -> (probabilityMonad / Compile / doc).value,
+                        "scalaz" -> (scalaz.jvm / Compile / doc).value,
+                        "zio" -> (zio.jvm / Compile / doc).value,
+                        "zio2" -> (zio2.jvm / Compile / doc).value,
+                        "zio2-loom" -> (zio2Loom / Compile / doc).value
+                      )
+                      val index = target.value / "site-index" / "index.html"
+                      IO.write(index,
+                        s"""<!DOCTYPE html>
+                           |<html><head><meta charset="utf-8"><title>cps-async-connect ${version.value} API</title></head>
+                           |<body><h1>cps-async-connect ${version.value} API</h1>
+                           |<ul>${modules.map { case (m, _) => s"""<li><a href="api/$m/index.html">$m</a></li>""" }.mkString}</ul>
+                           |<p><a href="https://github.com/rssh/cps-async-connect">github.com/rssh/cps-async-connect</a></p>
+                           |</body></html>
+                           |""".stripMargin)
+                      (index -> "index.html") +: modules.flatMap { case (m, dir) =>
+                        Path.allSubpaths(dir).toSeq.map { case (file, path) => file -> s"api/$m/$path" }
+                      }
+                   },
+                   git.remoteRepo := "git@github.com:rssh/cps-async-connect.git"
                 )
                 .aggregate(catsEffect.jvm, catsEffect.js, catsEffect.native,
                            catsEffectLoom,
