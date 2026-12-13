@@ -51,7 +51,7 @@ lazy val catsEffect  = crossProject(JSPlatform, JVMPlatform, NativePlatform)
     commonSettings,
     name := "cps-async-connect-cats-effect",
     libraryDependencies += "org.typelevel" %%% "cats-effect" % "3.7.1",
-    libraryDependencies += "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test
+    libraryDependencies += "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true,
@@ -66,7 +66,7 @@ lazy val catsEffectLoom = project.in(file("cats-effect-loom"))
                                      name := "cps-async-connect-cats-effect-loom",
                                      libraryDependencies ++= Seq(
                                        "io.github.dotty-cps-async" %% "dotty-cps-async-loom" % dottyCpsAsyncVersion,
-                                       "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test,
+                                       "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test,
                                        "co.fs2" %% "fs2-core" % "3.13.0" % Test,
                                        "co.fs2" %% "fs2-io" % "3.13.0" % Test
                                      ),
@@ -150,7 +150,7 @@ lazy val streamFs2 = crossProject(JSPlatform, JVMPlatform, NativePlatform)
                          name := "cps-async-connect-fs2",
                          libraryDependencies ++= Seq(
                              "co.fs2" %%% "fs2-core" % "3.13.0",
-                             "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test
+                             "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test
                          )
                       )
 
