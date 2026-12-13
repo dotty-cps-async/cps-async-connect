@@ -17,7 +17,7 @@ Global / concurrentRestrictions += Tags.limit(ScalaJSTags.Link, 1)
 lazy val commonSettings = Seq(
    scalaVersion := dottyVersion,
    libraryDependencies += "io.github.dotty-cps-async" %%% "dotty-cps-async" % dottyCpsAsyncVersion,
-   libraryDependencies += "org.scalameta" %%% "munit" % "1.3.4" % Test,
+   libraryDependencies += "org.scalameta" %%% "munit" % "1.3.6" % Test,
    testFrameworks += new TestFramework("munit.Framework"),
    scalacOptions ++= Seq( "-Wvalue-discard", "-Wnonunit-statement"),
    autoCompilerPlugins := true,
@@ -37,8 +37,8 @@ lazy val scalaz  = crossProject(JSPlatform, JVMPlatform)
   .settings(
     commonSettings,
     name := "cps-async-connect-scalaz",
-    libraryDependencies += "org.scalaz" %%% "scalaz-effect" % "7.4.0-M16" ,
-    libraryDependencies += "org.scalaz" %%% "scalaz-core" % "7.4.0-M16"
+    libraryDependencies += "org.scalaz" %%% "scalaz-effect" % "7.4.0-M18" ,
+    libraryDependencies += "org.scalaz" %%% "scalaz-core" % "7.4.0-M18"
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true
@@ -51,7 +51,7 @@ lazy val catsEffect  = crossProject(JSPlatform, JVMPlatform, NativePlatform)
     commonSettings,
     name := "cps-async-connect-cats-effect",
     libraryDependencies += "org.typelevel" %%% "cats-effect" % "3.7.1",
-    libraryDependencies += "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test
+    libraryDependencies += "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true,
@@ -66,9 +66,9 @@ lazy val catsEffectLoom = project.in(file("cats-effect-loom"))
                                      name := "cps-async-connect-cats-effect-loom",
                                      libraryDependencies ++= Seq(
                                        "io.github.dotty-cps-async" %% "dotty-cps-async-loom" % dottyCpsAsyncVersion,
-                                       "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test,
-                                       "co.fs2" %% "fs2-core" % "3.13.0" % Test,
-                                       "co.fs2" %% "fs2-io" % "3.13.0" % Test
+                                       "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test,
+                                       "co.fs2" %% "fs2-core" % "3.16.0" % Test,
+                                       "co.fs2" %% "fs2-io" % "3.16.0" % Test
                                      ),
                                      scalacOptions += "-Xtarget:21"
                                  )
@@ -79,7 +79,7 @@ lazy val monix  = crossProject(JSPlatform, JVMPlatform)
   .settings(
     commonSettings,
     name := "cps-async-connect-monix",
-    libraryDependencies += "io.monix" %%% "monix" % "3.5.0",
+    libraryDependencies += "io.monix" %%% "monix" % "3.5.2",
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true
@@ -99,8 +99,8 @@ lazy val zio  = crossProject(JSPlatform, JVMPlatform)
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     //scalaJSUseMainModuleInitializer := true,
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.7.0",
-      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.7.0"
+      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0",
+      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.11.0"
     ),
   ).jvmSettings(
     scalacOptions ++= Seq( "-unchecked", "-Ydebug-trace", "-Ydebug-names", "-Xprint-types",
@@ -113,16 +113,16 @@ lazy val zio2  = crossProject(JSPlatform,JVMPlatform)
     commonSettings,
     name := "cps-async-connect-zio2",
     libraryDependencies ++= Seq(
-      "dev.zio" %%% "zio" % "2.1.26",
-      "dev.zio" %%% "zio-managed" % "2.1.26",
-      "dev.zio" %%% "zio-streams" % "2.1.26",
+      "dev.zio" %%% "zio" % "2.1.27",
+      "dev.zio" %%% "zio-managed" % "2.1.27",
+      "dev.zio" %%% "zio-streams" % "2.1.27",
     )
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     //scalaJSUseMainModuleInitializer := true,
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.7.0",
-      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.7.0"
+      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0",
+      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.11.0"
     ),
   ).jvmSettings(
     scalacOptions ++= Seq( "-unchecked", "-Ydebug-trace", "-Ydebug-names", "-Xprint-types",
@@ -149,8 +149,8 @@ lazy val streamFs2 = crossProject(JSPlatform, JVMPlatform, NativePlatform)
                          commonSettings,
                          name := "cps-async-connect-fs2",
                          libraryDependencies ++= Seq(
-                             "co.fs2" %%% "fs2-core" % "3.13.0",
-                             "org.typelevel" %%% "munit-cats-effect" % "2.2.0" % Test
+                             "co.fs2" %%% "fs2-core" % "3.16.0",
+                             "org.typelevel" %%% "munit-cats-effect" % "2.2.1" % Test
                          )
                       )
 
@@ -161,7 +161,7 @@ lazy val streamPekko = (project in file("stream-pekko")).
     name := "cps-async-connect-pekko-stream",
     scalacOptions += "-explain",
     libraryDependencies ++= Seq(
-      ("org.apache.pekko" %% "pekko-stream" % "1.7.0")
+      ("org.apache.pekko" %% "pekko-stream" % "1.7.1")
     )
   )
 
