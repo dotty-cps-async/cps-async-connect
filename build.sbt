@@ -79,7 +79,7 @@ lazy val monix  = crossProject(JSPlatform, JVMPlatform)
   .settings(
     commonSettings,
     name := "cps-async-connect-monix",
-    libraryDependencies += "io.monix" %%% "monix" % "3.5.0",
+    libraryDependencies += "io.monix" %%% "monix" % "3.5.2",
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true
