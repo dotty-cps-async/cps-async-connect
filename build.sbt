@@ -37,8 +37,8 @@ lazy val scalaz  = crossProject(JSPlatform, JVMPlatform)
   .settings(
     commonSettings,
     name := "cps-async-connect-scalaz",
-    libraryDependencies += "org.scalaz" %%% "scalaz-effect" % "7.4.0-M16" ,
-    libraryDependencies += "org.scalaz" %%% "scalaz-core" % "7.4.0-M16"
+    libraryDependencies += "org.scalaz" %%% "scalaz-effect" % "7.4.0-M18" ,
+    libraryDependencies += "org.scalaz" %%% "scalaz-core" % "7.4.0-M18"
   ).jsSettings(
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     scalaJSUseMainModuleInitializer := true
