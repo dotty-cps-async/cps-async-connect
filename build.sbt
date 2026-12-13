@@ -161,7 +161,7 @@ lazy val streamPekko = (project in file("stream-pekko")).
     name := "cps-async-connect-pekko-stream",
     scalacOptions += "-explain",
     libraryDependencies ++= Seq(
-      ("org.apache.pekko" %% "pekko-stream" % "1.7.0")
+      ("org.apache.pekko" %% "pekko-stream" % "1.7.1")
     )
   )
 
