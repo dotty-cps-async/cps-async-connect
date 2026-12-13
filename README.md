@@ -1,6 +1,14 @@
 
 
- This is a helper connect objects for providing [dotty-cps-async](https://github.com/rssh/dotty-cps-async) CpsAsyncMonad typeclasses for common effect stacks and streaming libraries.
+ This is a helper connect objects for providing [dotty-cps-async](https://github.com/dotty-cps-async/dotty-cps-async) CpsAsyncMonad typeclasses for common effect stacks and streaming libraries.
+
+API documentation: https://dotty-cps-async.github.io/cps-async-connect/
+
+**Note**: 1.4.2 is not on Maven Central yet: it is published first to the Maven repository of dotty-cps-async on GitHub Pages (because of the monthly publishing limit of Maven Central), with dotty-cps-async 1.4.2. Until it is on Maven Central, add the repository to the resolvers:
+
+```scala
+  resolvers += "dotty-cps-async" at "https://dotty-cps-async.github.io/maven-repo/"
+```
 
 
 ## cats-effects:
