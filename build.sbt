@@ -99,8 +99,8 @@ lazy val zio  = crossProject(JSPlatform, JVMPlatform)
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     //scalaJSUseMainModuleInitializer := true,
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.7.0",
-      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.7.0"
+      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0",
+      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.11.0"
     ),
   ).jvmSettings(
     scalacOptions ++= Seq( "-unchecked", "-Ydebug-trace", "-Ydebug-names", "-Xprint-types",
@@ -121,8 +121,8 @@ lazy val zio2  = crossProject(JSPlatform,JVMPlatform)
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     //scalaJSUseMainModuleInitializer := true,
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.7.0",
-      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.7.0"
+      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0",
+      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.11.0"
     ),
   ).jvmSettings(
     scalacOptions ++= Seq( "-unchecked", "-Ydebug-trace", "-Ydebug-names", "-Xprint-types",
