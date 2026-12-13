@@ -26,7 +26,7 @@ lazy val commonSettings = Seq(
    // were ~0.7 MB each (mostly bundled assets), most of a release against the monthly publishing limit of Maven Central.
    Compile / packageDoc / mappings := {
      val readme = target.value / "javadoc-stub" / "README.md"
-     IO.write(readme, s"# ${name.value}\n\nPart of cps-async-connect: https://github.com/rssh/cps-async-connect\n")
+     IO.write(readme, s"# ${name.value}\n\nPart of cps-async-connect: https://github.com/dotty-cps-async/cps-async-connect\n")
      Seq(readme -> "README.md")
    }
 )
@@ -202,14 +202,14 @@ lazy val cpsAsyncConnect = (project in file("."))
                            |<html><head><meta charset="utf-8"><title>cps-async-connect ${version.value} API</title></head>
                            |<body><h1>cps-async-connect ${version.value} API</h1>
                            |<ul>${modules.map { case (m, _) => s"""<li><a href="api/$m/index.html">$m</a></li>""" }.mkString}</ul>
-                           |<p><a href="https://github.com/rssh/cps-async-connect">github.com/rssh/cps-async-connect</a></p>
+                           |<p><a href="https://github.com/dotty-cps-async/cps-async-connect">github.com/dotty-cps-async/cps-async-connect</a></p>
                            |</body></html>
                            |""".stripMargin)
                       (index -> "index.html") +: modules.flatMap { case (m, dir) =>
                         Path.allSubpaths(dir).toSeq.map { case (file, path) => file -> s"api/$m/$path" }
                       }
                    },
-                   git.remoteRepo := "git@github.com:rssh/cps-async-connect.git"
+                   git.remoteRepo := "git@github.com:dotty-cps-async/cps-async-connect.git"
                 )
                 .aggregate(catsEffect.jvm, catsEffect.js, catsEffect.native,
                            catsEffectLoom,

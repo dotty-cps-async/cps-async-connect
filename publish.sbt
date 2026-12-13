@@ -8,7 +8,7 @@ ThisBuild / organizationHomepage := Some(url("https://github.com/dotty-cps-async
 ThisBuild / scmInfo := Some(
        ScmInfo(
           url("https://github.com/dotty-cps-async/cps-async-connect"),
-          "scm:git@github.com:rssh/cps-async-connect.git"
+          "scm:git@github.com:dotty-cps-async/cps-async-connect.git"
        )
 )
 
