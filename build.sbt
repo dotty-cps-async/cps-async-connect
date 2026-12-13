@@ -5,7 +5,7 @@ import sbt.Keys.autoCompilerPlugins
 val dottyVersion = "3.9.0"
 val dottyCpsAsyncVersion = "1.4.2"
 
-ThisBuild/version := "1.4.0"
+ThisBuild/version := "1.4.2"
 ThisBuild/versionScheme := Some("semver-spec")
 ThisBuild/organization := "io.github.dotty-cps-async"
 ThisBuild/resolvers += Resolver.mavenLocal
