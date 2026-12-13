@@ -168,6 +168,19 @@ lazy val streamPekko = (project in file("stream-pekko")).
     )
   )
 
+// Pekko 2.x: the same sources as for Pekko 1.x (stream-pekko), which compile unchanged with Pekko 2.
+lazy val streamPekko2 = (project in file("stream-pekko2")).
+  settings(
+    commonSettings,
+    name := "cps-async-connect-pekko2-stream",
+    scalacOptions += "-explain",
+    Compile / unmanagedSourceDirectories += (streamPekko / Compile / scalaSource).value,
+    Test / unmanagedSourceDirectories += (streamPekko / Test / scalaSource).value,
+    libraryDependencies ++= Seq(
+      ("org.apache.pekko" %% "pekko-stream" % "2.0.0")
+    )
+  )
+
 
 lazy val probabilityMonad = (project in file("probability-monad")).
                              settings(
@@ -193,6 +206,7 @@ lazy val cpsAsyncConnect = (project in file("."))
                         "fs2" -> (streamFs2.jvm / Compile / doc).value,
                         "monix" -> (monix.jvm / Compile / doc).value,
                         "pekko-stream" -> (streamPekko / Compile / doc).value,
+                        "pekko2-stream" -> (streamPekko2 / Compile / doc).value,
                         "probability-monad" -> (probabilityMonad / Compile / doc).value,
                         "scalaz" -> (scalaz.jvm / Compile / doc).value,
                         "zio" -> (zio.jvm / Compile / doc).value,
@@ -222,6 +236,6 @@ lazy val cpsAsyncConnect = (project in file("."))
                            zio2.jvm,  zio2.js, 
                            zio2Loom,
                            streamFs2.jvm, streamFs2.js, streamFs2.native,
-                           streamPekko,
+                           streamPekko, streamPekko2,
                            probabilityMonad
                 )
