@@ -89,28 +89,7 @@ lazy val monix  = crossProject(JSPlatform, JVMPlatform)
   ).jvmSettings(
   )
 
-lazy val zio  = crossProject(JSPlatform, JVMPlatform)   
-  .in(file("zio"))
-  .settings(
-    commonSettings,
-    name := "cps-async-connect-zio",
-    libraryDependencies ++= Seq(
-      "dev.zio" %%% "zio" % "1.0.18",
-      "dev.zio" %%% "zio-streams" % "1.0.18",
-    )
-  ).jsSettings(
-    scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
-    //scalaJSUseMainModuleInitializer := true,
-    libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0",
-      "io.github.cquiroz" %%% "scala-java-time-tzdb" % "2.11.0"
-    ),
-  ).jvmSettings(
-    scalacOptions ++= Seq( "-unchecked", "-Ydebug-trace", "-Ydebug-names", "-Xprint-types",
-                            "-Ydebug", "-uniqid", "-Ycheck:macros",  "-Yprint-syms" )
-  )
-
-lazy val zio2  = crossProject(JSPlatform,JVMPlatform) 
+lazy val zio2  = crossProject(JSPlatform,JVMPlatform)
   .in(file("zio2"))
   .settings(
     commonSettings,
@@ -195,7 +174,6 @@ lazy val cpsAsyncConnect = (project in file("."))
                         "pekko-stream" -> (streamPekko / Compile / doc).value,
                         "probability-monad" -> (probabilityMonad / Compile / doc).value,
                         "scalaz" -> (scalaz.jvm / Compile / doc).value,
-                        "zio" -> (zio.jvm / Compile / doc).value,
                         "zio2" -> (zio2.jvm / Compile / doc).value,
                         "zio2-loom" -> (zio2Loom / Compile / doc).value
                       )
@@ -218,7 +196,6 @@ lazy val cpsAsyncConnect = (project in file("."))
                            catsEffectLoom,
                            monix.jvm, monix.js,
                            scalaz.jvm, scalaz.js , 
-                           zio.jvm,  zio.js,
                            zio2.jvm,  zio2.js, 
                            zio2Loom,
                            streamFs2.jvm, streamFs2.js, streamFs2.native,
