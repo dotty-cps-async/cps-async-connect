@@ -248,11 +248,7 @@ Generator syntax for pekko source.
 
 ## probability monad
 
-```
-  libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-probability-monad" % version
-```
-
-CpsTryMonad instance for Distribution monad.
+The integration with [jliszka/probability-monad](https://github.com/jliszka/probability-monad) (not maintained, no Scala 3 build) is available up to cps-async-connect 1.4.0, as `cps-async-connect-probabiliy-monad`. A probability monad as a module of dotty-cps-async is proposed in [dotty-cps-async#253](https://github.com/dotty-cps-async/dotty-cps-async/issues/253).
 
 
 
