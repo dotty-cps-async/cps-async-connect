@@ -21,7 +21,14 @@ lazy val commonSettings = Seq(
    testFrameworks += new TestFramework("munit.Framework"),
    scalacOptions ++= Seq( "-Wvalue-discard", "-Wnonunit-statement"),
    autoCompilerPlugins := true,
-   addCompilerPlugin(("io.github.dotty-cps-async" % "dotty-cps-async-compiler-plugin" % dottyCpsAsyncVersion).cross(CrossVersion.full))
+   addCompilerPlugin(("io.github.dotty-cps-async" % "dotty-cps-async-compiler-plugin" % dottyCpsAsyncVersion).cross(CrossVersion.full)),
+   // The javadoc jar, which Maven Central requires, contains only a README, without scaladoc: the scaladoc jars
+   // were ~0.7 MB each (mostly bundled assets), most of a release against the monthly publishing limit of Maven Central.
+   Compile / packageDoc / mappings := {
+     val readme = target.value / "javadoc-stub" / "README.md"
+     IO.write(readme, s"# ${name.value}\n\nPart of cps-async-connect: https://github.com/rssh/cps-async-connect\n")
+     Seq(readme -> "README.md")
+   }
 )
 
 
