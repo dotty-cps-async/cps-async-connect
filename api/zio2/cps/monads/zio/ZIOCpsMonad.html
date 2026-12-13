@@ -1,0 +1,1261 @@
+<!DOCTYPE html><html data-pathToRoot="../../../" data-rawLocation="cps/monads/zio/ZIOCpsMonad" data-dynamicSideMenu="false"><head><meta charset="utf-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"></meta><title>ZIOCpsMonad</title><link rel="shortcut icon" type="image/x-icon" href="../../../favicon.ico"></link><script type="text/javascript" src="../../../scripts/theme.js"></script><script type="text/javascript" src="../../../scripts/searchData.js" defer="true"></script><script type="text/javascript" src="../../../scripts/scastieConfiguration.js" defer="true"></script><link rel="stylesheet" href="../../../styles/theme/bundle.css"></link><link rel="stylesheet" href="../../../styles/theme/components/bundle.css"></link><link rel="stylesheet" href="../../../styles/theme/components/button/bundle.css"></link><link rel="stylesheet" href="../../../styles/theme/layout/bundle.css"></link><link rel="stylesheet" href="../../../styles/dotty-icons.css"></link><link rel="stylesheet" href="../../../styles/filter-bar.css"></link><link rel="stylesheet" href="../../../styles/searchbar.css"></link><link rel="stylesheet" href="../../../styles/social-links.css"></link><link rel="stylesheet" href="../../../styles/versions-dropdown.css"></link><link rel="stylesheet" href="../../../styles/content-contributors.css"></link><script type="text/javascript" src="../../../hljs/highlight.pack.js" defer="true"></script><script type="text/javascript" src="../../../scripts/hljs-scala3.js" defer="true"></script><script type="text/javascript" src="../../../scripts/ux.js" defer="true"></script><script type="text/javascript" src="../../../scripts/common/component.js" defer="true"></script><script type="text/javascript" src="../../../scripts/common/utils.js" defer="true"></script><script type="text/javascript" src="../../../scripts/components/FilterBar.js" defer="true"></script><script type="text/javascript" src="../../../scripts/components/DocumentableList.js" defer="true"></script><script type="text/javascript" src="../../../scripts/components/Input.js" defer="true"></script><script type="text/javascript" src="../../../scripts/components/FilterGroup.js" defer="true"></script><script type="text/javascript" src="../../../scripts/components/Filter.js" defer="true"></script><script type="text/javascript" src="../../../scripts/scaladoc-scalajs.js" defer="true"></script><script type="text/javascript" src="../../../scripts/contributors.js" defer="true"></script><script type="text/javascript" src="https://d3js.org/d3.v6.min.js" defer="true"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/graphlib-dot@0.6.2/dist/graphlib-dot.min.js" defer="true"></script><script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/dagre-d3/0.6.1/dagre-d3.min.js" defer="true"></script><script type="text/javascript" src="https://scastie.scala-lang.org/embedded.js" defer="true"></script><script type="text/javascript" src="../../../scripts/data.js" defer="true"></script><script>var pathToRoot = "../../../";</script></head><body><div id=""><div id="header" class="body-small"><div class="header-container-left"><a href="../../../" class="logo-container"><span class="project-name h300">cps-async-connect-zio2</span></a><span onclick="dropdownHandler(event)" class="text-button with-arrow" id="dropdown-trigger"><a></a></span><div id="version-dropdown" class="dropdown-menu"></div></div><div class="header-container-right"><button id="search-toggle" class="icon-button"></button><span id="theme-toggle" class="icon-button"></span><span id="mobile-menu-toggle" class="icon-button hamburger"></span></div></div><div id="mobile-menu"><div class="mobile-menu-header body-small"><span class="mobile-menu-logo"><span class="project-name h300">cps-async-connect-zio2</span></span><button id="mobile-menu-close" class="icon-button close"></button></div><div class="mobile-menu-container body-medium"><input id="mobile-scaladoc-searchbar-input" class="scaladoc-searchbar-input" type="search" placeholder="Find anything"></input><span id="mobile-theme-toggle" class="mobile-menu-item mode"></span></div></div><span id="mobile-sidebar-toggle" class="floating-button"></span><div id="leftColumn" class="body-small"><div class="switcher-container"><a id="api-nav-button" class="switcher h100 selected" href="../../../index.html">API</a></div><nav id="api-nav" class="side-menu"><div class="ni n0 expanded"><span class="nh h100 expanded cs"><button class="ar icon-button expanded"></button><a href="../../../cps.html"><span class="micon pa"></span><span>cps</span></a></span><div class="ni n1 expanded"><span class="nh h100 expanded cs"><button class="ar icon-button expanded"></button><a href="../zio.html"><span class="micon pa"></span><span>monads.zio</span></a></span><div class="ni n2 "><span class="nh "><a href="CpsConcurentEffectMonadWithInstanceContext.html"><span class="micon cl"></span><span>CpsConcurentEffectMonadWithInstanceContext</span></a></span></div><div class="ni n2 "><span class="nh "><a href="CpsTryMonadWithInstanceContext.html"><span class="micon tr"></span><span>CpsTryMonadWithInstanceContext</span></a></span></div><div class="ni n2 "><span class="nh "><a href="GenericThrowableAdapter$.html"><span class="micon ob"></span><span>GenericThrowableAdapter</span></a></span></div><div class="ni n2 expanded"><span class="nh h100 selected"><a href="#"><span class="micon cl"></span><span>ZIOCpsMonad</span></a></span></div><div class="ni n2 "><span class="nh "><a href="ZIOErrorAdapter.html"><span class="micon cl"></span><span>ZIOErrorAdapter</span></a></span></div><div class="ni n2 "><span class="nh "><a href="ZManagedCpsMonad.html"><span class="micon cl"></span><span>ZManagedCpsMonad</span></a></span></div><div class="ni n2 "><span class="nh "><a href="zioFutureConversion$.html"><span class="micon ob"></span><span>zioFutureConversion</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="../../stream/zio.html"><span class="micon pa"></span><span>stream.zio</span></a></span></div></div></nav></div><div id="footer" class="body-small"><div class="left-container">Generated with</div><div class="right-container"><div class="text"></div></div><div class="text-mobile"></div></div><div id="scaladoc-searchBar"></div><div id="main"><div class="breadcrumbs container"><a href="../../../index.html">cps-async-connect-zio2</a>/<a href="../../../cps.html">cps</a>/<a href="../zio.html">cps.monads.zio</a>/<a href="ZIOCpsMonad.html">ZIOCpsMonad</a></div><div id="content" class="body-medium"><div><div class="cover-header">
+ <span class="icon"><span class="micon cl"></span></span>
+ <h1 class="h600 single">ZIOCpsMonad</h1>
+</div>
+<div class="fqname body-large">
+ <span>cps.monads.zio.ZIOCpsMonad</span>
+</div>
+<div class="main-signature mono-small-block">
+ <div class="signature">
+  <span class="signature-short"><span class="modifiers"></span><span class="kind"><span t="k">class </span></span><a href="ZIOCpsMonad.html" t="n" class="documentableName ">ZIOCpsMonad</a>[<span t="k"></span><span data-unresolved-link="" t="t">R</span>, <span t="k"></span><span data-unresolved-link="" t="t">E</span>]<span t="k"> extends </span><a href="CpsConcurentEffectMonadWithInstanceContext.html" t="t">CpsConcurentEffectMonadWithInstanceContext</a>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]</span><span class="signature-long"></span>
+ </div>
+</div>
+<div class="cover">
+ <div class="doc"></div>
+ <section id="attributes">
+  <h2 class="h500">Attributes</h2>
+  <dl class="attributes">
+   <dt class="body-small">Graph</dt>
+   <dd class="body-medium">
+    <div id="inheritance-diagram" class="diagram-class showGraph">
+     <button type="button" class="label-only-button" onclick="zoomOut()">Reset zoom</button><button type="button" class="label-only-button" onclick="hideGraph()">Hide graph</button><button type="button" class="label-only-button" onclick="showGraph()">Show graph</button>
+     <svg id="graph"></svg>
+     <script type="text/dot" id="dot"> digraph g {
+ node0 [id=node0, label="<span style=\"color: #FFFFFF;\">class <a href=\"ZIOCpsMonad.html\" t=\"n\">ZIOCpsMonad</a>[<span t=\"t\">R</span>, <span t=\"t\">E</span>]</span>", class="class vertex"];
+node1 [id=node1, label="<span style=\"color: #FFFFFF;\">class <a href=\"CpsConcurentEffectMonadWithInstanceContext.html\" t=\"n\">CpsConcurentEffectMonadWithInstanceContext</a>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="class vertex"];
+node2 [id=node2, label="<span style=\"color: #FFFFFF;\">class <span data-unresolved-link=\"\" t=\"n\">Object</span></span>", class="class vertex"];
+node3 [id=node3, label="<span style=\"color: #FFFFFF;\">class <span data-unresolved-link=\"\" t=\"n\">Any</span></span>", class="class vertex"];
+node4 [id=node4, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">Matchable</span></span>", class="trait vertex"];
+node5 [id=node5, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsConcurrentEffectMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node6 [id=node6, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsConcurrentMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node7 [id=node7, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsAsyncMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node8 [id=node8, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsTryMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node9 [id=node9, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsThrowMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node10 [id=node10, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node11 [id=node11, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsThrowSupport</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node12 [id=node12, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsTrySupport</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node13 [id=node13, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsAsyncEffectMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node14 [id=node14, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsTryEffectMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node15 [id=node15, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsEffectMonad</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node16 [id=node16, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsMonadInstanceContext</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+node17 [id=node17, label="<span style=\"color: #FFFFFF;\">trait <span data-unresolved-link=\"\" t=\"n\">CpsTryMonadInstanceContext</span>[[<span t=\"t\">X</span>]<span t=\"k\"> =&gt;&gt; </span><span data-unresolved-link=\"\" t=\"t\">ZIO</span>[<span t=\"t\">R</span>, <span t=\"t\">E</span>, <span t=\"t\">X</span>]]</span>", class="trait vertex"];
+
+
+ node0 -> node1;
+node1 -> node2;
+node2 -> node3;
+node2 -> node4;
+node4 -> node3;
+node1 -> node5;
+node5 -> node2;
+node5 -> node6;
+node6 -> node2;
+node6 -> node7;
+node7 -> node2;
+node7 -> node8;
+node8 -> node2;
+node8 -> node9;
+node9 -> node2;
+node9 -> node10;
+node10 -> node2;
+node9 -> node11;
+node11 -> node2;
+node8 -> node12;
+node12 -> node2;
+node12 -> node11;
+node5 -> node13;
+node13 -> node2;
+node13 -> node7;
+node13 -> node14;
+node14 -> node2;
+node14 -> node15;
+node15 -> node2;
+node15 -> node10;
+node14 -> node8;
+node1 -> node16;
+node16 -> node2;
+node16 -> node17;
+node17 -> node2;
+node17 -> node8;
+
+}
+</script>
+    </div>
+   </dd>
+   <dt class="body-small">Supertypes</dt>
+   <dd class="body-medium">
+    <div class="mono-small-block supertypes">
+     <div>
+      class <a href="CpsConcurentEffectMonadWithInstanceContext.html" t="n">CpsConcurentEffectMonadWithInstanceContext</a>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsMonadInstanceContext</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsTryMonadInstanceContext</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsConcurrentEffectMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsAsyncEffectMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsTryEffectMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsEffectMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsConcurrentMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsAsyncMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsTryMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsTrySupport</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsThrowMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsThrowSupport</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">CpsMonad</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+     </div>
+     <div>
+      class <span data-unresolved-link="" t="n">Object</span>
+     </div>
+     <div>
+      trait <span data-unresolved-link="" t="n">Matchable</span>
+     </div>
+     <div>
+      class <span data-unresolved-link="" t="n">Any</span>
+     </div>
+     <span class="show-all-code show-content text-button h100">Show all</span>
+    </div>
+   </dd>
+  </dl>
+ </section>
+</div>
+<section id="members-list">
+ <h2 class="h500">Members list</h2>
+ <div class="documentableFilter">
+  <div class="filtersContainer"></div>
+  <input class="filterableInput" placeholder="Filter by any phrase" data-test-id="filterBarInput" type="search"><button class="clearButton label-only-button" data-test-id="filterBarClearButton">Clear all</button>
+ </div>
+ <div class="membersList expand">
+  <div class="tabs">
+   <div class="contents">
+    <section id="Type-members">
+     <div data-togglable="Type members" class="tab expand">
+      <div class="member-group-header">
+       <h3 data-togglable="Type members" class="h400">Type members</h3>
+      </div>
+      <section id="Types">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Types</h4>
+        </div>
+        <div class="documentableElement" id="F-0">
+         <div class="documentableElement-expander">
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">type </span></span><a href="ZIOCpsMonad.html#F-0" t="n" class="documentableName ">F</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>] = <span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="Spawned-0">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">type </span></span><a href="ZIOCpsMonad.html#Spawned-0" t="n" class="documentableName ">Spawned</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>] = <span data-unresolved-link="" t="t">Fiber</span>[<span t="t">E</span>, <span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Spawned[A] is a computation, which is executed in own flow. (i.e. Fiber, Future, etc ..)</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Spawned[A] is a computation, which is executed in own flow. (i.e. Fiber, Future, etc ..)</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+      <section id="Inherited-types">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Inherited types</h4>
+        </div>
+        <div class="documentableElement" id="Context-0" data-f-keywords="override" data-f-inherited="CpsTryMonadInstanceContext">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">override </span></span><span class="kind"><span t="k">type </span></span><a href="ZIOCpsMonad.html#Context-0" t="n" class="documentableName ">Context</a> = <span data-unresolved-link="" t="t">CpsTryMonadInstanceContextBody</span>[[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>]]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonadInstanceContext</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+      <section id="Inherited-and-Abstract-types">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Inherited and Abstract types</h4>
+        </div>
+        <div class="documentableElement" id="WF-0" data-f-inherited="CpsMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">type </span></span><a href="ZIOCpsMonad.html#WF-0" t="n" class="documentableName ">WF</a>[<span t="k"></span><span data-unresolved-link="" t="t">X</span>]<span t="k"> &lt;: </span>[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">X</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+     </div>
+    </section>
+    <section id="Value-members">
+     <div data-togglable="Value members" class="tab expand">
+      <div class="member-group-header">
+       <h3 data-togglable="Value members" class="h400">Value members</h3>
+      </div>
+      <section id="Concrete-methods">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Concrete methods</h4>
+        </div>
+        <div class="documentableElement" id="adoptCallbackStyle-6f2">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#adoptCallbackStyle-6f2" t="n" class="documentableName ">adoptCallbackStyle</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">source</span>: (<span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>] <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">Unit</span>) <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">Unit</span>): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>called by the source, which accept callback inside</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>called by the source, which accept callback inside</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="error-fffffc37">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#error-fffffc37" t="n" class="documentableName ">error</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">e</span>: <span data-unresolved-link="" t="t">Throwable</span>): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>represent error <code>e</code> in monadic context.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>represent error <code>e</code> in monadic context.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="flatMap-fffff041">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#flatMap-fffff041" t="n" class="documentableName ">flatMap</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">A</span> <span t="k">=&gt;</span> <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">B</span>]): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>bind combinator, which compose <code>f</code> over <code>fa</code></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>bind combinator, which compose <code>f</code> over <code>fa</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="flatMapTry-fffff041">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#flatMapTry-fffff041" t="n" class="documentableName ">flatMapTry</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>] <span t="k">=&gt;</span> <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">B</span>]): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>flatMap over result of checked evaluation of <code>A</code></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>flatMap over result of checked evaluation of <code>A</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="join-ffffff25">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#join-ffffff25" t="n" class="documentableName ">join</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span data-unresolved-link="" t="t">Fiber</span>[<span t="t">E</span>, <span data-unresolved-link="" t="t">A</span>]): <span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>join the <code>op</code> computation: i.e. result is <code>op</code> which will become available after the spawned execution will be done.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>join the <code>op</code> computation: i.e. result is <code>op</code> which will become available after the spawned execution will be done.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="map-fffff041">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#map-fffff041" t="n" class="documentableName ">map</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">A</span> <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">B</span>): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>map a function <code>f</code> over <code>fa</code></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>map a function <code>f</code> over <code>fa</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="pure-fffffeee">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#pure-fffffeee" t="n" class="documentableName ">pure</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">x</span>: <span data-unresolved-link="" t="t">A</span>): <span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Pure - wrap value <code>t</code> inside monad.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Pure - wrap value <code>t</code> inside monad.</p>
+              <p>Note, that pure use eager evaluation, which is different from Haskell.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="spawnEffect-fffffa13">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#spawnEffect-fffffa13" t="n" class="documentableName ">spawnEffect</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span t="k">=&gt;</span> <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">A</span>]): <span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <a href="ZIOCpsMonad.html#Spawned-0" t="t">Spawned</a>[<span data-unresolved-link="" t="t">A</span>]]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>spawn execution of operation in own execution flow.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>spawn execution of operation in own execution flow.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="tryCancel-ffffff25">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#tryCancel-ffffff25" t="n" class="documentableName ">tryCancel</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span data-unresolved-link="" t="t">Fiber</span>[<span t="t">E</span>, <span data-unresolved-link="" t="t">A</span>]): <a href="ZIOCpsMonad.html#F-0" t="t">F</a>[<span data-unresolved-link="" t="t">Unit</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Send cancel signal, which can be accepted or rejected by <code>op</code> flow.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Send cancel signal, which can be accepted or rejected by <code>op</code> flow.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small"></dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+      <section id="Inherited-methods">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Inherited methods</h4>
+        </div>
+        <div class="documentableElement" id="apply-5d3" data-f-keywords="override" data-f-inherited="CpsTryMonadInstanceContext">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">override </span></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#apply-5d3" t="n" class="documentableName ">apply</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span data-unresolved-link="" t="t">Context</span> <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>run op in the context environment.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>run op in the context environment.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Definition Classes</dt>
+              <dd class="body-medium">
+               <div>
+                <span data-unresolved-link="">CpsTryMonadInstanceContext</span> -&gt; <span data-unresolved-link="">CpsMonad</span>
+               </div>
+              </dd>
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonadInstanceContext</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="concurrently-fffffeeb" data-f-inherited="CpsConcurrentMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#concurrently-fffffeeb" t="n" class="documentableName ">concurrently</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>], <span t="k"></span><span data-unresolved-link="" t="n">fb</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">B</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Either</span>[(<span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>], <span data-unresolved-link="" t="t">Spawned</span>[<span data-unresolved-link="" t="t">B</span>]), (<span data-unresolved-link="" t="t">Spawned</span>[<span data-unresolved-link="" t="t">A</span>], <span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">B</span>])]]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>join two computations in such way, that they will execute concurrently.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>join two computations in such way, that they will execute concurrently.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsConcurrentMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="delay-fffff7d2" data-f-inherited="CpsEffectMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#delay-fffff7d2" t="n" class="documentableName ">delay</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">x</span>: <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">T</span>): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>For effect monads it is usually the same, as pure, but unlike pure, argument of evaluation is lazy.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>For effect monads it is usually the same, as pure, but unlike pure, argument of evaluation is lazy.</p>
+              <p>Note, that delay is close to original <code>return</code> in haskell with lazy evaluation semantics. So, for effect monads, representing pure as eager function is a simplification of semantics, real binding to monads in math sence, should be with <code>delay</code> instead <code>pure</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsEffectMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="delayedUnit-0" data-f-inherited="CpsEffectMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#delayedUnit-0" t="n" class="documentableName ">delayedUnit</a>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Unit</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Delayed evaluation of unit. If you want to override this for you monad, you should overrid delayed to.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Delayed evaluation of unit. If you want to override this for you monad, you should overrid delayed to.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsEffectMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="flatDelay-fffff7d2" data-f-inherited="CpsEffectMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#flatDelay-fffff7d2" t="n" class="documentableName ">flatDelay</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">x</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>shortcat for delayed evaluation of effect.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>shortcat for delayed evaluation of effect.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsEffectMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="flatWrap-fffff7d2" data-f-keywords="override" data-f-inherited="CpsEffectMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">override </span></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#flatWrap-fffff7d2" t="n" class="documentableName ">flatWrap</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Wrap and flatten of monadic expression..</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Wrap and flatten of monadic expression..</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Definition Classes</dt>
+              <dd class="body-medium">
+               <div>
+                <span data-unresolved-link="">CpsEffectMonad</span> -&gt; <span data-unresolved-link="">CpsMonad</span>
+               </div>
+              </dd>
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsEffectMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="flatten-957" data-f-inherited="CpsMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#flatten-957" t="n" class="documentableName ">flatten</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">ffa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][[<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="fromTry-95b" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#fromTry-95b" t="n" class="documentableName ">fromTry</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">r</span>: <span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>transform <code>r</code> into pure value or error.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>transform <code>r</code> into pure value or error.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="mapTry-fffffdbf" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#mapTry-fffffdbf" t="n" class="documentableName ">mapTry</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>] <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">B</span>): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>map over result of checked evaluation of <code>A</code></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>map over result of checked evaluation of <code>A</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="mapTryAsync-fffffdbf" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#mapTryAsync-fffffdbf" t="n" class="documentableName ">mapTryAsync</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">Try</span>[<span data-unresolved-link="" t="t">A</span>] <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">B</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>synonym for flatMapTry needed for processing awaits inside mapTry.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>synonym for flatMapTry needed for processing awaits inside mapTry.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="restore-be0" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#restore-be0" t="n" class="documentableName ">restore</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fx</span>: <span data-unresolved-link="" t="t">Throwable</span> <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>restore fa, ie if fa sucessful - return fa, otherwise apply fx to received error.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>restore fa, ie if fa sucessful - return fa, otherwise apply fx to received error.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="tailRecM-fffffdbf" data-f-inherited="CpsMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#tailRecM-fffffdbf" t="n" class="documentableName ">tailRecM</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>, <span t="k"></span><span data-unresolved-link="" t="t">B</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">a</span>: <span data-unresolved-link="" t="t">A</span>)(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">A</span> <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Either</span>[<span data-unresolved-link="" t="t">A</span>, <span data-unresolved-link="" t="t">B</span>]]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">B</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>Stack-safe monadic recursion.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>Stack-safe monadic recursion.</p>
+              <p>Iterates <code>f</code> until it returns <code>Right(b)</code>.</p>
+              <ul>
+               <li><code>Left(a1)</code> means continue with new state <code>a1</code></li>
+               <li><code>Right(b)</code> means done with result <code>b</code></li>
+              </ul>
+              <p>The default implementation uses <code>flatMap</code> recursively, which is stack-safe for monads with internal trampolining (TailRec, IO, Future, etc.) but NOT for identity-like monads. Override for those cases.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="tryImpure-fffff7d2" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#tryImpure-fffff7d2" t="n" class="documentableName ">tryImpure</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">a</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>try to evaluate async operation and wrap successful or failed result into <code>F</code>.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>try to evaluate async operation and wrap successful or failed result into <code>F</code>.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="tryPure-fffff7d2" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#tryPure-fffff7d2" t="n" class="documentableName ">tryPure</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">a</span>: <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">A</span>): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>try to evaluate synchonious operation and wrap successful or failed result into <code>F</code>.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>try to evaluate synchonious operation and wrap successful or failed result into <code>F</code>.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="tryPureAsync-fffff7d2" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#tryPureAsync-fffff7d2" t="n" class="documentableName ">tryPureAsync</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">a</span>: () <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>async shift of tryPure.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>async shift of tryPure.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="withAction-ddf" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#withAction-ddf" t="n" class="documentableName ">withAction</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">action</span>: <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">Unit</span>): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>ensure that <code>action</code> will run before getting value from <code>fa</code></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>ensure that <code>action</code> will run before getting value from <code>fa</code></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="withActionAsync-ddf" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#withActionAsync-ddf" t="n" class="documentableName ">withActionAsync</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">action</span>: () <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Unit</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>async shift of <code>withAction</code>.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>async shift of <code>withAction</code>.</p>
+              <p>This method is substituted instead withAction, when we use <code>await</code> inside <code>withAction</code> argument.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="withAsyncAction-ddf" data-f-inherited="CpsTryMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#withAsyncAction-ddf" t="n" class="documentableName ">withAsyncAction</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">action</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Unit</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>return result of <code>fa</code> after completition of <code>action</code>.</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>return result of <code>fa</code> after completition of <code>action</code>.</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTryMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="withAsyncErrorHandler-fffff805" data-f-inherited="CpsTrySupport">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#withAsyncErrorHandler-fffff805" t="n" class="documentableName ">withAsyncErrorHandler</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span data-unresolved-link="" t="t">Throwable</span> <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTrySupport</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="withAsyncFinalizer-a04" data-f-inherited="CpsTrySupport">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#withAsyncFinalizer-a04" t="n" class="documentableName ">withAsyncFinalizer</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">fa</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>])(<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">f</span>: <span t="k">=&gt;</span> [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">Unit</span>]): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsTrySupport</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" id="wrap-fffff7d2" data-f-keywords="override" data-f-inherited="CpsEffectMonad">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">override </span></span><span class="kind"><span t="k">def </span></span><a href="ZIOCpsMonad.html#wrap-fffff7d2" t="n" class="documentableName ">wrap</a>[<span t="k"></span><span data-unresolved-link="" t="t">T</span>](<span t="k"></span><span t="k"></span><span data-unresolved-link="" t="n">op</span>: <span t="k">=&gt;</span> <span data-unresolved-link="" t="t">T</span>): [<span t="t">X</span>]<span t="k"> =&gt;&gt; </span><span data-unresolved-link="" t="t">ZIO</span>[<span t="t">R</span>, <span t="t">E</span>, <span t="t">X</span>][<span data-unresolved-link="" t="t">T</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p>synonim for delay</p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p>synonim for delay</p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Definition Classes</dt>
+              <dd class="body-medium">
+               <div>
+                <span data-unresolved-link="">CpsEffectMonad</span> -&gt; <span data-unresolved-link="">CpsMonad</span>
+               </div>
+              </dd>
+              <dt class="body-small">Inherited from:</dt>
+              <dd class="body-medium">
+               <span data-unresolved-link="">CpsEffectMonad</span>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+     </div>
+    </section>
+   </div>
+  </div>
+ </div>
+</section></div><div id="toc" class="body-small"><div id="toc-container"><span class="toc-title h200">In this article</span><nav class="toc-nav"><ul class="toc-list"><li><a href="#attributes">Attributes</a></li><li><a href="#members-list">Members list</a><ul><li><a href="#Type-members">Type members</a><ul><li><a href="#Types">Types</a></li><li><a href="#Inherited-types">Inherited types</a></li><li><a href="#Inherited-and-Abstract-types">Inherited and Abstract types</a></li></ul></li><li><a href="#Value-members">Value members</a><ul><li><a href="#Concrete-methods">Concrete methods</a></li><li><a href="#Inherited-methods">Inherited methods</a></li></ul></li></ul></li></ul></nav></div></div></div><div id="footer" class="body-small mobile-footer"><div class="left-container">Generated with</div><div class="right-container"><div class="text"></div></div><div class="text-mobile"></div></div></div></div></body></html>

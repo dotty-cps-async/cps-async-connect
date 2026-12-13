@@ -1,0 +1,10 @@
+pages = [{"l":"index.html#","e":false,"i":"","n":"cps-async-connect-scalaz","t":"cps-async-connect-scalaz","d":"","k":"static","x":""},
+{"l":"cps/monads/scalaz.html#","e":false,"i":"","n":"cps.monads.scalaz","t":"cps.monads.scalaz","d":"","k":"package","x":""},
+{"l":"cps/monads/scalaz.html#scalazIO-0","e":false,"i":"","n":"scalazIO","t":"scalazIO: scalazIO","d":"cps.monads.scalaz","k":"given","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#","e":false,"i":"","n":"scalazIO","t":"scalazIO extends CpsTryMonad[IO], CpsMonadInstanceContext[IO]","d":"cps.monads.scalaz","k":"object","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#F-0","e":false,"i":"","n":"F","t":"F[T] = IO[T]","d":"cps.monads.scalaz.scalazIO","k":"type","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#error-dc4","e":false,"i":"","n":"error","t":"error[A](e: Throwable): IO[A]","d":"cps.monads.scalaz.scalazIO","k":"def","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#flatMap-aff","e":false,"i":"","n":"flatMap","t":"flatMap[A, B](fa: IO[A])(f: A => IO[B]): IO[B]","d":"cps.monads.scalaz.scalazIO","k":"def","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#flatMapTry-aff","e":false,"i":"","n":"flatMapTry","t":"flatMapTry[A, B](fa: IO[A])(f: Try[A] => IO[B]): IO[B]","d":"cps.monads.scalaz.scalazIO","k":"def","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#map-aff","e":false,"i":"","n":"map","t":"map[A, B](fa: IO[A])(f: A => B): IO[B]","d":"cps.monads.scalaz.scalazIO","k":"def","x":""},
+{"l":"cps/monads/scalaz/scalazIO$.html#pure-fffff8ed","e":false,"i":"","n":"pure","t":"pure[A](a: A): IO[A]","d":"cps.monads.scalaz.scalazIO","k":"def","x":""}];

@@ -1,0 +1,6 @@
+pages = [{"l":"index.html#","e":false,"i":"","n":"cps-async-connect-zio2-loom","t":"cps-async-connect-zio2-loom","d":"","k":"static","x":""},
+{"l":"cps/monads/zio.html#","e":false,"i":"","n":"cps.monads.zio","t":"cps.monads.zio","d":"","k":"package","x":""},
+{"l":"cps/monads/zio.html#zioRuntimeAwaitProvider-fffff747","e":false,"i":"","n":"zioRuntimeAwaitProvider","t":"zioRuntimeAwaitProvider: [R, E >: Throwable, A] => Trace => CpsRuntimeAwaitProvider[[A] =>> ZIO[R, E, A]]","d":"cps.monads.zio","k":"given","x":""},
+{"l":"cps/monads/zio/ZIOCpsRuntimeAwait.html#","e":false,"i":"","n":"ZIOCpsRuntimeAwait","t":"ZIOCpsRuntimeAwait[R, E](runtime: Runtime[R])(implicit trace: Trace) extends CpsRuntimeAwait[[X] =>> ZIO[R, E, X]]","d":"cps.monads.zio","k":"class","x":""},
+{"l":"cps/monads/zio/ZIORuntimeAwaitProvider.html#","e":false,"i":"","n":"ZIORuntimeAwaitProvider","t":"ZIORuntimeAwaitProvider[R, E >: Throwable, A](implicit trace: Trace) extends CpsRuntimeAwaitProvider[[A] =>> ZIO[R, E, A]]","d":"cps.monads.zio","k":"class","x":""},
+{"l":"cps/monads/zio/ZIORuntimeAwaitProvider.html#inVirtualThread-fffffa13","e":false,"i":"","n":"inVirtualThread","t":"inVirtualThread[A](op: => ZIO[R, E, A]): ZIO[R, E, A]","d":"cps.monads.zio.ZIORuntimeAwaitProvider","k":"def","x":""}];
