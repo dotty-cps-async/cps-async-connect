@@ -165,6 +165,8 @@ lazy val cpsAsyncConnect = (project in file("."))
                 .enablePlugins(GhpagesPlugin)
                 .settings(
                    scalaVersion := dottyVersion,
+                   // The root project only aggregates the modules: don't publish it (an empty cpsasyncconnect_3).
+                   publish / skip := true,
                    // The API docs are published on GitHub Pages (`sbt makeSite`, `sbt ghpagesPushSite`), since the javadoc jars
                    // on Maven Central are stubs. One scaladoc per module: the modules can't share a classpath (zio and zio2 define
                    // the same classes, monix brings cats-effect 2). All sources are shared, so the JVM modules cover the API.
