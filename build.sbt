@@ -161,16 +161,6 @@ lazy val streamPekko2 = (project in file("stream-pekko2")).
   )
 
 
-lazy val probabilityMonad = (project in file("probability-monad")).
-                             settings(
-                               commonSettings,
-                               name := "cps-async-connect-probabiliy-monad",
-                               libraryDependencies ++= Seq(
-                                  ("org.jliszka" %%% "probability-monad" % "1.0.4").cross(CrossVersion.for3Use2_13)
-                               )
-                             )
-
-
 lazy val cpsAsyncConnect = (project in file("."))
                 .enablePlugins(GhpagesPlugin)
                 .settings(
@@ -186,7 +176,6 @@ lazy val cpsAsyncConnect = (project in file("."))
                         "monix" -> (monix.jvm / Compile / doc).value,
                         "pekko-stream" -> (streamPekko / Compile / doc).value,
                         "pekko2-stream" -> (streamPekko2 / Compile / doc).value,
-                        "probability-monad" -> (probabilityMonad / Compile / doc).value,
                         "scalaz" -> (scalaz.jvm / Compile / doc).value,
                         "zio2" -> (zio2.jvm / Compile / doc).value,
                         "zio2-loom" -> (zio2Loom / Compile / doc).value
@@ -213,6 +202,5 @@ lazy val cpsAsyncConnect = (project in file("."))
                            zio2.jvm,  zio2.js, 
                            zio2Loom,
                            streamFs2.jvm, streamFs2.js, streamFs2.native,
-                           streamPekko, streamPekko2,
-                           probabilityMonad
+                           streamPekko, streamPekko2
                 )
