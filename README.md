@@ -152,17 +152,13 @@ def intStream() = asyncStream[Observable[Int]] { out =>
 
 ## zio:
 
-for 1.x:
-
-```
-  libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-zio" % version 
-```
-
 for 2.x:
 
 ```
   libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-zio2" % version
 ```
+
+ZIO 1.x is supported up to cps-async-connect 1.4.0 (`cps-async-connect-zio`).
 
 and for loom support on JDK21+ :
 
