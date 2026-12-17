@@ -4,12 +4,6 @@
 
 API documentation: https://dotty-cps-async.github.io/cps-async-connect/
 
-**Note**: 1.4.2 is not on Maven Central yet: it is published first to the Maven repository of dotty-cps-async on GitHub Pages (because of the monthly publishing limit of Maven Central). Until it is on Maven Central, add the repository to the resolvers:
-
-```scala
-  resolvers += "dotty-cps-async" at "https://dotty-cps-async.github.io/maven-repo/"
-```
-
 
 ## cats-effects:
 
