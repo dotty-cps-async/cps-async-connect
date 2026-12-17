@@ -4,12 +4,6 @@
 
 API documentation: https://dotty-cps-async.github.io/cps-async-connect/
 
-**Note**: 1.4.2 is not on Maven Central yet: it is published first to the Maven repository of dotty-cps-async on GitHub Pages (because of the monthly publishing limit of Maven Central), with dotty-cps-async 1.4.2. Until it is on Maven Central, add the repository to the resolvers:
-
-```scala
-  resolvers += "dotty-cps-async" at "https://dotty-cps-async.github.io/maven-repo/"
-```
-
 
 ## cats-effects:
 
@@ -114,7 +108,7 @@ Next code is an example of handling
 # monix:
 
 ```
-  libraryDependencies += "com.github.rssh" %%% "cps-async-connect-monix" % version  
+  libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-monix" % version  
 ```
 
 (or with '-lts' for scala-lts version)
