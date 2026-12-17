@@ -108,7 +108,7 @@ Next code is an example of handling
 # monix:
 
 ```
-  libraryDependencies += "com.github.rssh" %%% "cps-async-connect-monix" % version  
+  libraryDependencies += "io.github.dotty-cps-async" %%% "cps-async-connect-monix" % version  
 ```
 
 (or with '-lts' for scala-lts version)
